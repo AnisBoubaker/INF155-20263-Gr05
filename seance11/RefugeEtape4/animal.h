@@ -17,13 +17,20 @@ typedef struct {
     int annee;
 } Date;
 
+typedef enum {
+    NON_DISPO,
+    DISPO,
+    DISPO_URGENCE,
+    DISPO_2SEM
+} Disponibilite;
+
 typedef struct animal {
     int id;
     char *nom;
     char espece[TAILLE_MAX_ESPECE];
     Date date_naiss;
     double poids;
-    int est_disponible;
+    Disponibilite est_disponible;
 } Animal;
 
 

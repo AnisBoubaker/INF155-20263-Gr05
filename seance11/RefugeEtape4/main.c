@@ -5,8 +5,23 @@
 #include "animal.h"
 #include "refuge.h"
 
+typedef enum JourSemaine {
+    DIMANCHE=1,
+    LUNDI,
+    MARDI,
+    MERCREDI=10,
+    JEUDI,
+    VENDREDI,
+    SAMEDI
+} JourSemaine;
+
+
 
 int main(void) {
+
+    JourSemaine aujourdhui = VENDREDI;
+    printf("Aujourd'hui est on est: %d\n", aujourdhui);
+
     Refuge *mon_refuge = NULL;
 
     mon_refuge = refuge_ouvrir("../mon_refuge.txt");
