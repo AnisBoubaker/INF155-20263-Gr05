@@ -4,6 +4,11 @@
 
 #include "animal.h"
 
+//Prototypes des fonctions privées
+static double** allouer_tableau_nourriture(int nb_lignes, int nb_colonnes);
+static void liberer_tableau_nourriture(double **tab, int nb_lignes) ;
+
+
 //Constructeur: creer un animal en allouant tout l'esopace nécessaire
 //et (option) mettant la valeurs par défaut ou initiales de champs
 Animal* animal_creer(int id, const char* nom, const char* espece) {
@@ -28,6 +33,12 @@ Animal* animal_creer(int id, const char* nom, const char* espece) {
     animal->date_naiss.annee = 0;
     animal->est_disponible = 0;
 
+    animal->nourriture = allouer_tableau_nourriture(12,31);
+    if (animal->nourriture == NULL) {
+        animal_liberer(animal);
+        return NULL;
+    }
+
     return animal;
 }
 
@@ -37,6 +48,7 @@ void animal_liberer(Animal* animal) {
         return ;
     }
     free(animal->nom);
+    liberer_tableau_nourriture(animal->nourriture, 12);
     free(animal);
 }
 
@@ -102,12 +114,31 @@ Animal* animal_ouvrir(FILE* fichier) {
     return animal_lu;
 }
 
-double** allouer_tableau_nourriture(int nb_lignes, int nb_colonnes) {
-
+static double** allouer_tableau_nourriture(int nb_lignes, int nb_colonnes) {
+    double** tab2d = NULL;
+    tab2d = (double**)malloc(nb_lignes*sizeof(double*));
+    if (tab2d == NULL) {
+        return NULL;
+    }
+    for (int i=0; i<nb_lignes; i++) {
+        //tab2d[i] = (double*)malloc(nb_colonnes*sizeof(double));
+        tab2d[i] = (double*)calloc(nb_colonnes, sizeof(double));
+        if (tab2d[i] == NULL) {
+            for (int j=0; j<i; j++) {
+                free(tab2d[j]);
+            }
+            free(tab2d);
+            return NULL;
+        }
+    }
+    return tab2d;
 }
 
-void liberer_tableau_nourriture(double **tab, int nb_lignes) {
-    
+static void liberer_tableau_nourriture(double **tab, int nb_lignes) {
+    for (int i=0; i<nb_lignes; i++) {
+        free(tab[i]);
+    }
+    free(tab);
 }
 
 

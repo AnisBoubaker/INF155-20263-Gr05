@@ -31,6 +31,8 @@ typedef struct animal {
     Date date_naiss;
     double poids;
     Disponibilite est_disponible;
+    //double nourriture[12][31];
+    double **nourriture; //Tableau 2D dynamique de doubles
 } Animal;
 
 
